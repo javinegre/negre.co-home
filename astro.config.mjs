@@ -7,6 +7,9 @@ export default defineConfig({
   adapter: node({ mode: 'middleware' }),
   integrations: [react()],
   trailingSlash: 'ignore',
+  // Astro 7 defaults to 'jsx', which drops line breaks between text and inline
+  // tags and joins words around the links in cv.astro ("exclusively forTNW").
+  compressHTML: true,
   // Flat des.html/cv.html instead of des/index.html — prerendered pages are
   // served directly as static files (see index.ts), and a flat layout lets
   // express.static resolve /des -> des.html via `extensions: ['html']`
